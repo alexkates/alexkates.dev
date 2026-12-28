@@ -10,15 +10,16 @@ The site is a minimal portfolio: a warm paper background, large quiet type, thin
 - Separate content with whitespace and 1px `border` rules. Do not wrap sections in cards or tinted panels.
 - Open every page with `PageIntro`: an optional eyebrow, one `h1`, and an optional description. The home page, resume, and articles have their own openings at a matching scale.
 - Use `.project-grid` for work with images and ruled rows for lists of links: `.writing-row` on the home page, `.blog-list-item` for posts, and `.link-row` everywhere else.
-- Layouts collapse at 700px and 520px. Grids become one column at 520px or earlier. The three navigation links stay visible at every width, so there is no mobile menu.
+- Layouts collapse at 700px and 520px. Grids become one column at 520px or earlier. The four navigation links stay visible at every width, so there is no mobile menu.
 
 ## Type
 
-- Text uses the system sans stack (Arial, Helvetica). The italic Georgia `.serif-word` appears only on the home page.
+- Text uses Inter, loaded with `next/font`. The italic Georgia `.serif-word` appears only on the home page.
 - Headings are regular or medium weight with tight negative tracking. Size sets hierarchy, not bold.
 - Every page gets one clear `h1`. In articles that is the title; older posts still contain extra `h1` headings in their Markdown.
 - Use `.eyebrow`, small uppercase monospace, to name a page or section. Home page dates and captions use the same monospace stack.
-- Body copy and metadata use `muted-foreground`. Titles and links use `foreground`.
+- No text is smaller than 12px. Descriptions are at least 14px, and reading text is 15px or 16px.
+- Titles, links, articles, and the resume use `foreground`. Short descriptions and metadata use `muted-foreground`.
 
 ## Color
 

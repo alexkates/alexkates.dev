@@ -72,7 +72,7 @@
     scroll-behavior: smooth;
   }
   body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
@@ -142,7 +142,7 @@
 }
 .eyebrow {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -217,12 +217,13 @@
 }
 .hero-note {
   display: flex;
+  gap: 20px;
   justify-content: space-between;
   border-top: 1px solid hsl(var(--border));
   padding-top: 17px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   color: hsl(var(--muted-foreground));
-  font-size: 10px;
+  font-size: 12px;
 }
 .home-section {
   margin-top: 84px;
@@ -243,7 +244,7 @@
   gap: 14px;
 }
 .section-index {
-  font-size: 10px;
+  font-size: 12px;
   color: hsl(var(--muted-foreground));
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
@@ -318,7 +319,7 @@
 }
 .project-link > p {
   color: hsl(var(--muted-foreground));
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   max-width: 95%;
 }
@@ -337,7 +338,7 @@
   border-bottom: 1px solid hsl(var(--border));
 }
 .writing-row time {
-  font-size: 10px;
+  font-size: 12px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   color: hsl(var(--muted-foreground));
 }
@@ -370,7 +371,7 @@
 }
 .outside-copy > p:not(.eyebrow) {
   color: hsl(var(--muted-foreground));
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
   max-width: 290px;
   margin-bottom: 23px;
@@ -404,7 +405,7 @@
   bottom: -24px;
   color: #55554d;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 9px;
+  font-size: 12px;
   width: 100%;
   text-align: center;
 }
@@ -460,7 +461,7 @@
   border-top: 1px solid hsl(var(--border));
   padding: 20px 0;
   gap: 20px;
-  font-size: 10px;
+  font-size: 12px;
   color: hsl(var(--muted-foreground));
 }
 .footer-bottom > div {
@@ -493,7 +494,7 @@
   display: flex;
   gap: 20px;
   color: hsl(var(--muted-foreground));
-  font-size: 11px;
+  font-size: 12px;
 }
 .blog-list-item h2 {
   font-size: 22px;
@@ -664,7 +665,6 @@
 }
 .resume-body :is(p, ul) {
   max-width: 750px;
-  color: hsl(var(--muted-foreground));
   line-height: 1.8;
 }
 .resume-body a {
@@ -751,7 +751,6 @@
     gap: 9px;
   }
   .section-top .text-link {
-    font-size: 11px;
     white-space: nowrap;
   }
   .outside-section {
@@ -792,18 +791,12 @@
   .site-shell {
     padding: 0 22px;
   }
-  .hero-eyebrow {
-    font-size: 9px;
-  }
   .hero-bottom {
     gap: 15px;
   }
   .round-link {
     width: 38px;
     height: 38px;
-  }
-  .hero-note {
-    font-size: 9px;
   }
   .project-grid {
     grid-template-columns: 1fr;

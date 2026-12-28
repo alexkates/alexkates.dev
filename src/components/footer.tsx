@@ -24,7 +24,6 @@ export default function Footer() {
           Alex Kates <span className="footer-location">· Philadelphia, PA</span>
         </span>
         <div>
-          <Link href="/resume">Resume</Link>
           <Link href="/oss">Open source</Link>
           <Link href="/games">Games</Link>
           <Link href="/privacy">Privacy</Link>

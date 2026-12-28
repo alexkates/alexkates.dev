@@ -7,6 +7,7 @@ export const navLinks = [
   { href: "/projects", label: "Work" },
   { href: "/blog", label: "Writing" },
   { href: "/about", label: "About" },
+  { href: "/resume", label: "Resume" },
 ] as const;
 
 export default function MainNav() {

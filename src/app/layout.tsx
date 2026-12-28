@@ -4,8 +4,11 @@ import Providers from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
 import createOrganizationJsonLd from "@/lib/create-organization-json-ld";
 import createPersonJsonLd from "@/lib/create-person-json-ld";
+import { Inter } from "next/font/google";
 import { Metadata, Viewport } from "next/types";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export async function generateMetadata() {
   const title = "Alex Kates | Product engineer";
@@ -80,7 +83,7 @@ export default function RootLayout({
   const organizationJsonLd = createOrganizationJsonLd();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body>
         <a
           href="#main-content"

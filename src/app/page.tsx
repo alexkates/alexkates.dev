@@ -1,15 +1,13 @@
 import ProjectList from "@/components/project-list";
 import Projects from "@/data/projects";
-import TopBlogPosts from "@/data/top-blog-posts";
 import { getAllPosts } from "@/lib/blog";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Page() {
-  const selected = [Projects[0], Projects[2], Projects[4], Projects[3]];
-  const posts = getAllPosts();
-  const writing = TopBlogPosts.slice(0, 3).flatMap((slug) => posts.find((post) => post.slug === slug) ?? []);
+  const selected = [Projects[0], Projects[1], Projects[2], Projects[4]];
+  const writing = getAllPosts().slice(0, 3);
   return (
     <main>
       <section className="home-hero">
