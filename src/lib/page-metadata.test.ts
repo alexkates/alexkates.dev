@@ -39,3 +39,12 @@ test("resume lists each skills category as its own item", () => {
     assert.match(line, /^- [^:]+: .+/);
   }
 });
+
+test("resume keeps consecutive plain lines apart with hard breaks", () => {
+  const lines = readFileSync("public/resume.md", "utf8").split("\n");
+  const isPlain = (line: string | undefined) => Boolean(line?.trim()) && !/^[-#]/.test(line ?? "");
+
+  lines.forEach((line, index) => {
+    if (isPlain(line) && isPlain(lines[index + 1])) assert.match(line, / {2}$/, `line ${index + 1} runs into the next one`);
+  });
+});
