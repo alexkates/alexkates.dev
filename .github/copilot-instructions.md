@@ -2,125 +2,92 @@
 
 ## Project Overview
 
-This is a Next.js 14 (App Router) personal blog and portfolio site powered by Hashnode's headless CMS. The architecture follows a GraphQL-first approach with generated types and server-side data fetching.
+This is a personal blog and portfolio site built with Next.js 16 (App Router), React 19 and Tailwind CSS 4. Bun is the package manager and test runner. All content lives in this repository: there is no CMS, no database and no code generation step.
 
-## Architecture & Data Flow
+Read `DESIGN.md` before changing how anything looks.
 
-### Hashnode GraphQL Integration
+## Content and Data
 
-- All blog content comes from Hashnode's GraphQL API (`https://gql.hashnode.com`)
-- GraphQL schema lives in `codegen.yml` and generates TypeScript types to `src/hashnode/generated/`
-- **Critical**: Run `bun hashnode-codegen` after modifying any `.graphql` files in `src/hashnode/queries/` or `src/hashnode/fragments/`
-- Query pattern: Define queries in `src/hashnode/queries/*.graphql` → Reference fragments from `src/hashnode/fragments/` → Use generated typed document nodes in server functions
-- Example flow: `GetPosts.graphql` → generates `GetPostsDocument` → used in `src/server/get-blog-posts.ts` with `graphql-request`
+### Blog posts
 
-### Server Functions Pattern
+- Posts are Markdown files in `content/blog/<slug>.md`. Their images live in `public/blog/<slug>/`.
+- `src/lib/blog.ts` reads the files and validates the frontmatter with zod. Use `getAllPosts()`, `getPostBySlug()` and `getAllTags()` instead of reading files elsewhere.
+- Required frontmatter: `title`, `slug`, `description`, `publishedAt` (ISO datetime in UTC), `readTimeInMinutes`, `tags`, `coverImage` (path or `null`) and `draft`.
+- `slug` must match the filename. A mismatch or invalid frontmatter throws and fails the build.
+- Posts with `draft: true` are left out everywhere.
 
-- All Hashnode API calls are isolated in `src/server/*.ts` functions (never in components)
-- These are async server functions that return typed data from the generated GraphQL schema
-- Functions like `getBlogPosts()`, `getBlogPost()`, `getPublication()` handle request logic with proper error handling
-- Components import and await these functions directly (App Router server components)
+### Static data
 
-### Environment Variables
+- `src/data/` holds the profile, projects, open source projects and top blog posts.
+- The resume is `public/resume.md`, with a PDF copy at `public/resume.pdf`.
 
-- `HASHNODE_HOST`: Required - your Hashnode blog domain (e.g., `blog.example.com`)
-- No API key needed for public queries; add `HASHNODE_API_KEY` only if using authenticated queries like `GetUser`
+### Markdown for agents
+
+- Every page is also available as Markdown, through `Accept: text/markdown` or a `.md` suffix. `src/proxy.ts` negotiates the format and rewrites to `src/app/api/markdown/route.ts`.
+- `src/lib/agent-markdown.ts` renders the Markdown version of each page. Keep it in step with the page's own content.
+- `src/lib/agent-readiness.test.ts` covers this behavior.
 
 ## Development Workflow
 
-### Essential Commands
-
 ```bash
-bun dev              # Start dev server (runs predev script: install + codegen)
-bun hashnode-codegen # Regenerate GraphQL types after schema changes
-bun build           # Production build (runs prebuild: codegen first)
-bun format          # Run Prettier with import sorting
+bun install      # Install dependencies
+bun dev          # Start the dev server
+bun run test     # Run the tests
+bun run lint     # Run ESLint
+bun run build    # Production build
+bun run format   # Run Prettier with import and Tailwind class sorting
 ```
 
-### Pre-execution Hooks
-
-- `predev` and `prebuild` scripts automatically run `hashnode-codegen`
-- If you manually edit GraphQL files, regenerate types before the dev server picks up changes
+Use `bun run build`, not `bun build`, which runs Bun's own bundler. Run the tests, lint and build before opening a pull request.
 
 ## Component Conventions
 
-### UI Components (shadcn/ui)
+### UI components (shadcn/ui)
 
-- All base UI components in `src/components/ui/` are from shadcn/ui library (New York style)
-- Use `components.json` config for adding new shadcn components
-- Import path pattern: `@/components/ui/[component]`
-- Utility function `cn()` from `@/lib/utils` merges Tailwind classes (uses `clsx` + `tailwind-merge`)
+- Base components in `src/components/ui/` come from shadcn/ui (New York style). `components.json` holds the config for adding more.
+- Import them from `@/components/ui/[component]`.
+- `cn()` from `@/lib/utils` merges Tailwind classes.
 
-### Component Structure
+### Feature components
 
-- Feature components in `src/components/` (e.g., `blog-post-list-item.tsx`, `project-list.tsx`)
-- Components receive generated Hashnode types: `Post`, `Publication`, etc. from `@/hashnode/generated/graphql`
-- Example: `BlogPostListItem` expects `{ post: Post }` where `Post` is the generated type
+- Feature components live in `src/components/`, such as `blog-post-list-item.tsx` and `project-list.tsx`.
+- Blog components use the `BlogPost` and `BlogTag` types from `@/types/blog`.
 
-### Styling Patterns
+### Styling
 
-- Tailwind CSS with CSS variables for theming (see `tailwind.config.ts` and `src/app/globals.css`)
-- Dark mode via `next-themes` with class-based switching (`ThemeProvider` in `src/components/providers.tsx`)
-- Custom animation helper: `fadeIn` constant in `@/lib/utils` for consistent fade-in animations
-- Container max-width: `700px` at `2xl` breakpoint (defined in Tailwind config)
+- Theme colors are CSS variables, defined in `src/app/globals.css` and mapped in `tailwind.config.ts`.
+- Dark mode uses `next-themes` with a class, set up in `src/components/providers.tsx`.
+- Use the `fadeIn` constant from `@/lib/utils` for fade-in animations.
+- The container is at most `700px` wide at the `2xl` breakpoint.
 
-## MDX & Content Rendering
+### Markdown rendering (`src/components/mdx.tsx`)
 
-### Markdown Processing (`src/components/mdx.tsx`)
-
-- Uses `react-markdown` with multiple rehype/remark plugins:
-  - `rehype-highlight`: Code syntax highlighting with highlight.js (GitHub Dark Dimmed theme)
-  - `rehype-slug`: Auto-generate heading IDs
-  - `rehype-autolink-headings`: Linkable headings
-  - `remark-gfm`: GitHub Flavored Markdown support
-- Custom component mappings:
-  - Twitter links auto-embed as `<Tweet>` components (via `react-tweet`)
-  - YouTube links auto-embed as iframes
-  - All external links open in new tabs
+- Uses `react-markdown` with `remark-gfm`, `rehype-raw`, `rehype-slug`, `rehype-autolink-headings` and `rehype-highlight` (GitHub Dark Dimmed theme).
+- YouTube links become embedded iframes. Other links open in a new tab.
 
 ## File Organization
 
-- **`src/app/`**: Next.js App Router pages (layout, page, error components)
-- **`src/server/`**: Server-side data fetching functions (all Hashnode API calls)
-- **`src/components/`**: React components (feature components + ui subdirectory)
-- **`src/data/`**: Static data like projects list (`projects.ts`)
-- **`src/hashnode/`**: GraphQL queries, fragments, generated types
-- **`src/lib/`**: Utilities (utils, JSON-LD creators)
-- **`src/types/`**: Custom TypeScript types
+- `content/blog/`: blog posts
+- `public/`: images, resume and `llms.txt`
+- `src/app/`: pages and route handlers
+- `src/components/`: feature components, with base components in `ui/`
+- `src/data/`: static data
+- `src/lib/`: blog loading, agent Markdown, JSON-LD and utilities, with their tests
+- `src/types/`: shared TypeScript types
+- `src/proxy.ts`: format negotiation for pages
 
-## Key Patterns to Follow
+## Key Patterns
 
-1. **Type Safety**: Use generated GraphQL types - never `any` types for Hashnode data
-2. **Server Components First**: Default to server components; only add `"use client"` when needed (forms, theme toggle, etc.)
-3. **Path Aliases**: Always use `@/*` imports (e.g., `@/components/ui/button`)
-4. **Metadata Generation**: Use Next.js `generateMetadata()` for SEO - see `src/app/blog/[slug]/page.tsx` example
-5. **Image Optimization**: Remote images from `cdn.hashnode.com` and `avatars.githubusercontent.com` are configured in `next.config.js`
+1. Default to server components. Add `"use client"` only when a component needs interaction or browser state.
+2. Prefer `@/*` imports.
+3. Set a canonical URL in each page's `metadata`, or in `generateMetadata()` for dynamic routes such as `src/app/blog/[slug]/page.tsx`.
+4. Remote images are allowed only from `avatars.githubusercontent.com`, configured in `next.config.js`. Keep other images in `public/`.
+5. Vercel Analytics is the only analytics service, added in `src/components/providers.tsx`.
 
-## Analytics & External Services
+## Adding a Page
 
-- Vercel Analytics integrated via `<Analytics />` component in `Providers`
-- Hashnode analytics proxied through Next.js rewrites (`/ping/*` routes in `next.config.js`)
-- Custom analytics component: `src/components/analytics.tsx` for tracking page views
-
-## Common Tasks
-
-### Adding a New GraphQL Query
-
-1. Create `.graphql` file in `src/hashnode/queries/`
-2. Reference existing fragments from `src/hashnode/fragments/`
-3. Run `bun hashnode-codegen` to generate types
-4. Create server function in `src/server/` using generated document node
-5. Import and use in page/component
-
-### Adding a New Page
-
-1. Create route in `src/app/[route]/page.tsx`
-2. Add `generateMetadata()` for SEO (use existing pages as template)
-3. Fetch data using server functions from `src/server/`
-4. Style with Tailwind + existing component patterns
-
-### Adding UI Components
-
-- Use shadcn/ui CLI: Check `components.json` for config
-- Components automatically scaffold to `src/components/ui/`
-- Customize with Tailwind classes and theme variables
+1. Create `src/app/[route]/page.tsx` and set its metadata.
+2. Add a Markdown version in `src/lib/agent-markdown.ts`.
+3. Add the path to `src/app/sitemap.ts` and `src/app/llms-full.txt/route.ts`.
+4. Add it to `navLinks` in `src/components/main-nav.tsx` if it belongs in the navigation.
+5. Extend `src/lib/agent-readiness.test.ts` if the page has its own Markdown version.
