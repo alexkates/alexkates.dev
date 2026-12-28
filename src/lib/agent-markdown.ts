@@ -1,6 +1,6 @@
 import OSSProjects from "@/data/oss-projects";
 import profile from "@/data/profile";
-import Projects from "@/data/projects";
+import Projects, { featuredProjects } from "@/data/projects";
 import { notFoundMarkdown } from "@/lib/agent-responses";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { readFileSync } from "node:fs";
@@ -32,7 +32,6 @@ function postLinks() {
 }
 
 function renderHome() {
-  const selectedProjects = Projects.filter((project) => project.name.includes("Croissant"));
   const latestPosts = getAllPosts().slice(0, 4);
 
   return `# ${profile.name}
@@ -43,7 +42,7 @@ ${profile.bio.join("\n\n")}
 
 ## Selected work
 
-${projectLinks(selectedProjects)}
+${projectLinks(featuredProjects)}
 
 ## Writing
 

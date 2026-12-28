@@ -22,6 +22,26 @@ const Projects: Project[] = [
     },
   },
   {
+    name: "Croissant Pay",
+    description: "Pay with Croissant credit, online and in stores.",
+    url: "https://croissant.com/partners",
+    image: {
+      src: "/croissant-pay.png",
+      width: 1200,
+      height: 630,
+    },
+  },
+  {
+    name: "Remy by Croissant",
+    description: "An AI shopping agent that learns your taste.",
+    url: "https://croissant.com/remy",
+    image: {
+      src: "/croissant-remy.png",
+      width: 1200,
+      height: 630,
+    },
+  },
+  {
     name: "HelloNature",
     url: "https://hellonature.app",
     description: "See nature through a new lens. Discover and share wildlife with fellow naturalists.",
@@ -83,5 +103,8 @@ const Projects: Project[] = [
     },
   },
 ];
+
+/** The two shown on the homepage. */
+export const featuredProjects = Projects.slice(0, 2);
 
 export default Projects;

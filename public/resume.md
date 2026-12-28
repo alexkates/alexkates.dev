@@ -1,6 +1,6 @@
 # Alex Kates
 
-Philadelphia, PA | daniel.alexander.kates@gmail.com | [alexkates.dev](https://alexkates.dev) | [github.com/alexkates](https://github.com/alexkates) | [linkedin.com/in/alexanderkates](https://www.linkedin.com/in/alexanderkates)
+Philadelphia, PA | daniel.alexander.kates@gmail.com | [alexkates.dev](https://alexkates.dev) | [github.com/alexkates](https://github.com/alexkates) | [linkedin.com/in/alexanderkates](https://www.linkedin.com/in/alexanderkates)  
 Full-Stack Engineer | TypeScript, Next.js, Expo, AWS Serverless, Supabase
 
 ## Professional Summary
@@ -9,20 +9,20 @@ Full-Stack Engineer with 15 years of experience building fintech and e-commerce 
 
 ## Technical Skills
 
-Languages: TypeScript, JavaScript, SQL
-Frontend / Web: React, Next.js, Tailwind CSS, shadcn/ui, Framer Motion, React Query, Zustand, Zod
-Mobile: React Native, Expo, Reanimated, NativeWind, Unistyles
-Browser Extensions: Plasmo
-Backend / APIs: Node.js, REST APIs, GraphQL (AWS AppSync), AWS Lambda, API Gateway, DynamoDB, EventBridge, SQS, S3, Supabase (Postgres, Auth, RLS)
-Cloud / IaC: AWS Serverless, AWS CDK
-Integrations: Stripe, PayPal, Venmo, Plaid, TransUnion, Equifax, EasyPost, Shopify, PostHog
-Tools / AI: GitHub, VS Code, GitHub Copilot, Claude, ChatGPT, Retool
+- Languages: TypeScript, JavaScript, SQL
+- Frontend / Web: React, Next.js, Tailwind CSS, shadcn/ui, Framer Motion, React Query, Zustand, Zod
+- Mobile: React Native, Expo, Reanimated, NativeWind, Unistyles
+- Browser Extensions: Plasmo
+- Backend / APIs: Node.js, REST APIs, GraphQL (AWS AppSync), AWS Lambda, API Gateway, DynamoDB, EventBridge, SQS, S3, Supabase (Postgres, Auth, RLS)
+- Cloud / IaC: AWS Serverless, AWS CDK
+- Integrations: Stripe, PayPal, Venmo, Plaid, TransUnion, Equifax, EasyPost, Shopify, PostHog
+- Tools / AI: GitHub, VS Code, GitHub Copilot, Claude, ChatGPT, Retool
 
 ## Professional Experience
 
 ### Founding Engineer @ [Croissant](https://www.croissant.com)
 
-Jun 2022 – Present
+Jun 2022 – Present  
 Croissant helps shoppers get more value from their purchases through Guaranteed Buybacks and Cashback rewards.
 
 - Architected Croissant's Chrome extension (Plasmo), iOS app (Expo, React Native), and web app (Next.js, React) supporting thousands of resale orders and shopping sessions per month.
@@ -32,7 +32,7 @@ Croissant helps shoppers get more value from their purchases through Guaranteed 
 
 ### Founding Engineer @ [Credit Genie](https://www.creditgenie.com)
 
-Dec 2019 – Mar 2022
+Dec 2019 – Mar 2022  
 Credit Genie helps consumers reduce credit-card debt, manage expenses, and build credit.
 
 - Shipped Credit Genie's mobile and web apps with Expo, React Native, React, and Next.js serving thousands of users managing credit, expenses, and savings.
@@ -41,7 +41,7 @@ Credit Genie helps consumers reduce credit-card debt, manage expenses, and build
 
 ### Senior Software Engineer @ [LoanBuilder](https://www.loanbuilder.com)
 
-Mar 2016 – Dec 2019
+Mar 2016 – Dec 2019  
 LoanBuilder helped small business owners access working capital online and was later [acquired by PayPal in 2017](https://newsroom.paypal-corp.com/PayPal-to-Acquire-Swift-Financial) to power its Business Lending platform.
 
 - Developed LoanBuilder.com origination and servicing flows with AngularJS and ASP.NET WebAPI, enabling customers to apply for and manage loans entirely online.
@@ -51,11 +51,11 @@ LoanBuilder helped small business owners access working capital online and was l
 
 ### Earlier Experience
 
-Senior Software Engineer @ InvestorForce / MSCI (2014 – 2016) – Developed risk-analytics apps and APIs for investment managers.
-Senior Software Engineer @ Algorithmics (IBM) (2011 – 2014) – Built desktop and API tools for enterprise collateral management.
+Senior Software Engineer @ InvestorForce / MSCI (2014 – 2016) – Developed risk-analytics apps and APIs for investment managers.  
+Senior Software Engineer @ Algorithmics (IBM) (2011 – 2014) – Built desktop and API tools for enterprise collateral management.  
 Software Developer @ Susquehanna International Group (2010 – 2011) – Developed internal apps and APIs for market-data services.
 
 ## Education
 
-Bachelor of Science in Computer Science — Drexel University, Philadelphia, PA
+Bachelor of Science in Computer Science — Drexel University, Philadelphia, PA  
 Awards: Drexel Academic Scholarship and Grant

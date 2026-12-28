@@ -4,9 +4,30 @@ import OSSProjects from "@/data/oss-projects";
 import { cn, fadeIn } from "@/lib/utils";
 import { Metadata } from "next/types";
 
+const title = "Alex Kates | Open source";
+const description = "Small tools and extensions Alex Kates built to solve problems that kept coming up.";
+
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: {
     canonical: "/oss",
+  },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    siteName: "Alex Kates",
+    images: "https://alexkates.dev/opengraph-image.png",
+    url: "https://alexkates.dev/oss",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: "https://alexkates.dev/opengraph-image.png",
+    creator: "@thealexkates",
+    site: "@thealexkates",
   },
 };
 
