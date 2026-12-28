@@ -9,14 +9,14 @@ Full-Stack Engineer with 15 years of experience building fintech and e-commerce 
 
 ## Technical Skills
 
-Languages: TypeScript, JavaScript, SQL
-Frontend / Web: React, Next.js, Tailwind CSS, shadcn/ui, Framer Motion, React Query, Zustand, Zod
-Mobile: React Native, Expo, Reanimated, NativeWind, Unistyles
-Browser Extensions: Plasmo
-Backend / APIs: Node.js, REST APIs, GraphQL (AWS AppSync), AWS Lambda, API Gateway, DynamoDB, EventBridge, SQS, S3, Supabase (Postgres, Auth, RLS)
-Cloud / IaC: AWS Serverless, AWS CDK
-Integrations: Stripe, PayPal, Venmo, Plaid, TransUnion, Equifax, EasyPost, Shopify, PostHog
-Tools / AI: GitHub, VS Code, GitHub Copilot, Claude, ChatGPT, Retool
+- Languages: TypeScript, JavaScript, SQL
+- Frontend / Web: React, Next.js, Tailwind CSS, shadcn/ui, Framer Motion, React Query, Zustand, Zod
+- Mobile: React Native, Expo, Reanimated, NativeWind, Unistyles
+- Browser Extensions: Plasmo
+- Backend / APIs: Node.js, REST APIs, GraphQL (AWS AppSync), AWS Lambda, API Gateway, DynamoDB, EventBridge, SQS, S3, Supabase (Postgres, Auth, RLS)
+- Cloud / IaC: AWS Serverless, AWS CDK
+- Integrations: Stripe, PayPal, Venmo, Plaid, TransUnion, Equifax, EasyPost, Shopify, PostHog
+- Tools / AI: GitHub, VS Code, GitHub Copilot, Claude, ChatGPT, Retool
 
 ## Professional Experience
 

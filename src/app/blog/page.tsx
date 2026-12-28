@@ -8,9 +8,30 @@ import { cn, fadeIn } from "@/lib/utils";
 import { Metadata } from "next/types";
 import { Suspense } from "react";
 
+const title = "Alex Kates | Blog";
+const description = "Posts by Alex Kates about code, projects, and working in tech.";
+
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: {
     canonical: "/blog",
+  },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    siteName: "Alex Kates",
+    images: "https://alexkates.dev/opengraph-image.png",
+    url: "https://alexkates.dev/blog",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: "https://alexkates.dev/opengraph-image.png",
+    creator: "@thealexkates",
+    site: "@thealexkates",
   },
 };
 
