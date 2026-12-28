@@ -18,13 +18,13 @@ export default function ProjectItem({ project, priority = false }: Props) {
         rel="noopener noreferrer"
         className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
-        <Card className="flex h-full flex-col overflow-hidden rounded-2xl bg-muted/20 shadow-none transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:-translate-y-1 group-hover:border-foreground/20 group-hover:shadow-lg">
+        <Card className="flex h-full flex-col overflow-hidden rounded-2xl bg-muted/20 shadow-none transition-[translate,background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:border-foreground/20 group-hover:bg-muted/40 group-active:translate-y-0">
           <CardHeader className="flex-1 gap-2 p-5">
-            <CardTitle className="flex items-start justify-between gap-3 text-lg leading-snug">
+            <CardTitle className="flex items-start justify-between gap-3 text-base leading-snug">
               <span>{project.name}</span>
               <ArrowUpRightIcon
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-muted-foreground transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground/60 transition-[translate,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
               />
             </CardTitle>
             <CardDescription className="text-pretty leading-6">{project.description}</CardDescription>

@@ -68,3 +68,27 @@
     scroll-margin-top: 6rem;
   }
 }
+
+@layer components {
+  .link {
+    @apply rounded-sm underline decoration-foreground/25 underline-offset-4 transition-colors duration-200 hover:text-foreground hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter-up 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}

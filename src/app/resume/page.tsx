@@ -36,14 +36,10 @@ export default async function Page() {
 
   return (
     <main className="flex flex-col gap-6">
-      <div className={cn(fadeIn, "animation-delay-100 flex items-center justify-between rounded-2xl border bg-muted/20 p-3 print:hidden")}>
-        <p className="pl-2 text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Resume</p>
+      <div className={cn(fadeIn, "flex justify-end print:hidden")}>
         <ExportResumeButton resumeMarkdown={resumeContent} />
       </div>
-      <article
-        id="resume-content"
-        className={cn(fadeIn, "animation-delay-200 rounded-[2rem] border bg-muted/10 p-6 sm:p-8 print:border-0 print:p-0")}
-      >
+      <article id="resume-content" className={cn(fadeIn, "animation-delay-75")}>
         <Mdx code={resumeContent} />
       </article>
     </main>

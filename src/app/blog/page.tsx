@@ -27,18 +27,18 @@ export default async function Page(props: {
   const tags = searchParams?.tags || "";
 
   return (
-    <main className="mb-8 flex flex-col gap-10">
-      <PageIntro eyebrow="Writing" title="Blog">
-        <p>Notes on software, products, and things I&apos;ve learned while building.</p>
+    <main className="mb-8 flex flex-col gap-8">
+      <PageIntro title="Blog">
+        <p>Notes on software and products.</p>
       </PageIntro>
-      <section className={cn(fadeIn, "animation-delay-300 flex gap-2 rounded-2xl border bg-muted/20 p-3")} aria-label="Blog controls">
+      <section className={cn(fadeIn, "animation-delay-75 flex gap-2")} aria-label="Blog controls">
         <Search placeholder="Search posts…" />
         <Sort />
         <Suspense fallback={null}>
           <BlogTagsFilter />
         </Suspense>
       </section>
-      <section className={cn(fadeIn, "animation-delay-400")} aria-label="Blog posts">
+      <section className={cn(fadeIn, "animation-delay-150")} aria-label="Blog posts">
         <Suspense fallback={<ParagraphSkeleton />}>
           <AllBlogPostsList query={query} sort={sort} tags={tags} />
         </Suspense>

@@ -14,30 +14,20 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="flex flex-col gap-12 pb-8">
-      <section
-        className={cn(
-          fadeIn,
-          "animation-delay-200 grid items-start gap-8 rounded-[2rem] border bg-muted/20 p-5 sm:p-7 md:grid-cols-[minmax(220px,0.8fr)_2fr]",
-        )}
-      >
-        <div className="flex flex-col gap-5 md:-mt-2">
-          <div className="relative mx-auto aspect-square w-full max-w-64 overflow-hidden rounded-3xl border bg-muted shadow-sm md:mx-0">
-            <Image src="/headshot.png" alt="Alex Kates" fill priority sizes="(min-width: 768px) 256px, 70vw" className="object-cover" />
-          </div>
-          <SocialList />
+    <main className="flex flex-col gap-14">
+      <section className={cn(fadeIn, "grid items-start gap-8 pt-4 sm:grid-cols-[180px_1fr] sm:pt-8")}>
+        <div className="relative aspect-square w-32 overflow-hidden rounded-3xl border bg-muted sm:w-full">
+          <Image src="/headshot.png" alt="Alex Kates" fill priority sizes="180px" className="object-cover" />
         </div>
 
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">About me</p>
-            <h1 className="max-w-3xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{profile.headline}</h1>
-          </div>
+        <div className="flex flex-col gap-5">
+          <h1 className="text-balance text-3xl font-semibold tracking-tight">{profile.headline}</h1>
           <Bio />
+          <SocialList />
         </div>
       </section>
 
-      <section className={cn(fadeIn, "animation-delay-400 border-t pt-10")}>
+      <section className={cn(fadeIn, "animation-delay-75")} aria-label="Photos">
         <PhotoStackCarousel />
       </section>
     </main>

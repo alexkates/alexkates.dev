@@ -8,12 +8,11 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { navLinks } from "./main-nav";
+import { isActivePath, navLinks } from "./main-nav";
 
 export default function MobileNav() {
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
-  const isActive = (path: string) => pathname === path.split("?")[0];
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -39,7 +38,11 @@ export default function MobileNav() {
                     key={navLink.href}
                     href={navLink.href}
                     onOpenChange={setOpen}
-                    className={cn("rounded-lg px-3 py-2 text-lg hover:bg-muted", isActive(navLink.href) && "bg-muted font-medium")}
+                    aria-current={isActivePath(pathname, navLink.href) ? "page" : undefined}
+                    className={cn(
+                      "rounded-lg px-3 py-2 text-lg text-muted-foreground transition-colors hover:text-foreground active:bg-muted",
+                      isActivePath(pathname, navLink.href) && "text-foreground",
+                    )}
                   >
                     {navLink.label}
                   </MobileLink>
@@ -53,6 +56,7 @@ export default function MobileNav() {
 }
 
 interface MobileLinkProps extends LinkProps {
+  "aria-current"?: "page";
   onOpenChange?: (open: boolean) => void;
   children: React.ReactNode;
   className?: string;
