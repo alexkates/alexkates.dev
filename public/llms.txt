@@ -28,6 +28,8 @@ This is a personal portfolio, resume, open-source project index, and technical b
 - [Croissant](https://croissant.com): Alex is a founding engineer building products for shopping, Guaranteed Buybacks, and Cashback rewards.
 - [Croissant iOS App](https://apps.apple.com/us/app/croissant/id1662287582): iOS app for tracking and claiming Guaranteed Buybacks.
 - [Croissant Chrome Extension](https://chromewebstore.google.com/detail/croissant/gjfmgjljebjajpclcnoioflckcdejgld?pli=1): Browser extension that shows Guaranteed Buyback value while shopping.
+- [Croissant Pay](https://croissant.com/partners): Pay with Croissant credit, online and in stores.
+- [Remy by Croissant](https://croissant.com/remy): AI shopping agent that learns a member's taste.
 
 ## Writing
 
