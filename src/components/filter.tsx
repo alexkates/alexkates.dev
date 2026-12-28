@@ -60,7 +60,7 @@ function Filter({ tags }: Props) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Filter by tag" title="Filter by tag" className="rounded-xl">
+        <Button variant="outline" size="icon" aria-label="Filter by tag" title="Filter by tag" className="shrink-0 rounded bg-background shadow-none">
           <TagIcon aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>

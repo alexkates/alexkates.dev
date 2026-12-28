@@ -31,7 +31,7 @@ export default async function Page(props: {
       <PageIntro title="Writing">
         <p>Posts about code, projects, and working in tech.</p>
       </PageIntro>
-      <section className={cn(fadeIn, "animation-delay-300 flex flex-wrap gap-2 border-b pb-5")} aria-label="Blog controls">
+      <section className={cn(fadeIn, "animation-delay-300 flex gap-2 border-b pb-5")} aria-label="Blog controls">
         <Search placeholder="Search posts…" />
         <Sort />
         <Suspense fallback={null}>

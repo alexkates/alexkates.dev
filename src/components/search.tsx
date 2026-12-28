@@ -34,7 +34,7 @@ function Search({ placeholder }: Props) {
       defaultValue={searchParams.get("query")?.toString()}
       autoComplete="off"
       spellCheck={false}
-      className="rounded-xl bg-background"
+      className="min-w-0 flex-1 rounded bg-background shadow-none"
     />
   );
 }

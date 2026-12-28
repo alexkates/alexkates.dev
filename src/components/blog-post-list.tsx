@@ -27,11 +27,11 @@ function BlogPostList({ posts, query = "", sort = "", tags = "" }: Props) {
   });
 
   if (visiblePosts.length === 0) {
-    return <p className="rounded-2xl border bg-muted/20 p-6 text-sm text-muted-foreground">No posts match those filters.</p>;
+    return <p className="text-sm text-muted-foreground">No posts match those filters.</p>;
   }
 
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col">
       {visiblePosts.map((post) => (
         <BlogPostListItem key={post.slug} post={post} />
       ))}

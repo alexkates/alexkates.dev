@@ -12,7 +12,7 @@ export default function ModeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="border-0 hover:bg-background"
+      className="border-0 bg-transparent shadow-none hover:bg-muted"
       aria-label="Toggle color theme"
       title="Toggle color theme"
       onClick={() => {

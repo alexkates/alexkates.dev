@@ -5,8 +5,7 @@ import { Metadata } from "next/types";
 
 export const metadata: Metadata = {
   title: "Alex Kates | Privacy",
-  description:
-    "Privacy policy for alexkates.dev: what data this personal site does and does not collect, and how it is handled.",
+  description: "Privacy policy for alexkates.dev: what data this personal site does and does not collect, and how it is handled.",
   alternates: {
     canonical: "/privacy",
   },
@@ -53,23 +52,23 @@ const sections = [
 
 export default function Page() {
   return (
-    <main className="flex flex-col gap-10 pb-8">
+    <main>
       <PageIntro eyebrow="Privacy" title="Privacy policy">
         <p>What this site collects, what it doesn&apos;t, and how anything you send me is handled.</p>
       </PageIntro>
 
-      <section aria-label="Privacy policy details" className={cn(fadeIn, "animation-delay-400 flex flex-col gap-8")}>
+      <section aria-label="Privacy policy details" className={cn(fadeIn, "policy animation-delay-400")}>
         {sections.map((section) => (
-          <div key={section.title} className="flex flex-col gap-3">
-            <h2 className="text-balance text-2xl font-semibold tracking-tight">{section.title}</h2>
-            {section.body.map((paragraph) => (
-              <p key={paragraph} className="max-w-2xl text-sm leading-6 text-muted-foreground">
-                {paragraph}
-              </p>
-            ))}
+          <div key={section.title} className="policy-section">
+            <h2>{section.title}</h2>
+            <div>
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         ))}
-        <p className="text-xs text-muted-foreground">Last updated: August 24, 2026</p>
+        <p className="policy-updated">Last updated: August 24, 2026</p>
       </section>
     </main>
   );

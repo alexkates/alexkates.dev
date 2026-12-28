@@ -61,7 +61,7 @@ export default async function Page(props: Props) {
     <main className="reading-page">
       <header className={cn(fadeIn, "animation-delay-200 mb-10 overflow-hidden")}>
         <div className="flex flex-col gap-4 py-10">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Article</p>
+          <p className="eyebrow">Article</p>
           <h1 className="article-title">{title}</h1>
           <div className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground">
             <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
@@ -70,7 +70,7 @@ export default async function Page(props: Props) {
           </div>
         </div>
         {coverImage ? (
-          <Image src={coverImage} alt="" width={1200} height={630} priority className="aspect-[1.9/1] w-full border-t object-cover" />
+          <Image src={coverImage} alt="" width={1200} height={630} priority className="aspect-[1.9/1] w-full rounded border object-cover" />
         ) : null}
       </header>
       <article className={cn(fadeIn, "animation-delay-400 article-body")}>

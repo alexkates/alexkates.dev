@@ -191,13 +191,13 @@ Start with a 3-bullet summary of fit for a senior full-stack / founding engineer
 
   return (
     <ButtonGroup aria-label="Resume actions">
-      <Button variant="outline" size="sm" onClick={() => void handleCopyForLLM()}>
+      <Button variant="outline" size="sm" className="bg-background shadow-none" onClick={() => void handleCopyForLLM()}>
         <CopyIcon aria-hidden="true" data-icon="inline-start" />
         Copy for LLM
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" className="bg-background shadow-none">
             <Download aria-hidden="true" data-icon="inline-start" />
             Export As
             <ChevronDown aria-hidden="true" data-icon="inline-end" />

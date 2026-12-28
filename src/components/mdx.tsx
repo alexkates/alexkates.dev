@@ -12,10 +12,10 @@ import { Alert, AlertDescription } from "./ui/alert";
 
 const components: Components = {
   h1: ({ className, node: _n, ...props }) => (
-    <h1 className={cn("mb-4 mt-8 text-balance text-4xl font-semibold tracking-tight", className)} {...props} />
+    <h1 className={cn("mb-4 mt-8 text-balance text-4xl font-medium tracking-tight", className)} {...props} />
   ),
   h2: ({ className, node: _n, ...props }) => (
-    <h2 className={cn("mb-3 mt-8 text-balance text-3xl font-semibold tracking-tight", className)} {...props} />
+    <h2 className={cn("mb-3 mt-8 text-balance text-3xl font-medium tracking-tight", className)} {...props} />
   ),
   h3: ({ className, node: _n, ...props }) => <h3 className={cn("mb-2 mt-6 text-balance text-2xl font-medium", className)} {...props} />,
   h4: ({ className, node: _n, ...props }) => <h4 className={cn("mb-1 mt-2 text-xl font-medium", className)} {...props} />,
@@ -41,10 +41,10 @@ const components: Components = {
   blockquote: ({ className, node: _n, ...props }) => <blockquote className={cn("my-3 border-l-2 pl-6 italic", className)} {...props} />,
   img: ({ className, alt, ...props }) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img loading="lazy" className={cn("my-6 inline-block rounded-2xl border", className)} alt={alt} {...props} />
+    <img loading="lazy" className={cn("my-6 inline-block rounded border", className)} alt={alt} {...props} />
   ),
   hr: ({ ...props }) => <hr className="my-8" {...props} />,
-  pre: ({ className, node: _n, ...props }) => <pre className={cn("mb-4 mt-6 overflow-x-auto rounded-lg p-4", className)} {...props} />,
+  pre: ({ className, node: _n, ...props }) => <pre className={cn("mb-4 mt-6 overflow-x-auto rounded p-4", className)} {...props} />,
   code: ({ className, children, node, ...props }) => {
     const isMultiline = node?.children?.length ?? 0 > 1;
     if (isMultiline) {

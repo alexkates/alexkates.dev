@@ -84,7 +84,7 @@ export default function RootLayout({
       <body>
         <a
           href="#main-content"
-          className="fixed left-4 top-4 z-50 -translate-y-20 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform focus-visible:translate-y-0"
+          className="fixed left-4 top-4 z-50 -translate-y-20 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform focus-visible:translate-y-0 print:hidden"
         >
           Skip to content
         </a>
@@ -95,9 +95,9 @@ export default function RootLayout({
               {children}
             </div>
             <Footer />
+            <Toaster />
           </Providers>
         </div>
-        <Toaster />
         <script id="person-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <script id="organization-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </body>

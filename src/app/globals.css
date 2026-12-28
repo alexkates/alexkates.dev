@@ -2,55 +2,6 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    color-scheme: light;
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    color-scheme: dark;
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
@@ -71,6 +22,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --background: 45 22% 97%;
     --foreground: 90 5% 13%;
     --card: 45 22% 97%;
@@ -79,10 +31,22 @@
     --muted-foreground: 60 3% 42%;
     --border: 45 9% 85%;
     --accent: 45 12% 92%;
+    --accent-foreground: 90 5% 13%;
+    --popover: 45 22% 97%;
+    --popover-foreground: 90 5% 13%;
     --primary: 90 5% 13%;
+    --primary-foreground: 45 22% 97%;
+    --secondary: 45 12% 92%;
+    --secondary-foreground: 90 5% 13%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --input: 45 9% 85%;
+    --ring: 90 5% 13%;
+    --radius: 0.5rem;
     --signal: #bf4c2d;
   }
   .dark {
+    color-scheme: dark;
     --background: 90 4% 10%;
     --foreground: 45 16% 91%;
     --card: 90 4% 12%;
@@ -91,7 +55,17 @@
     --muted-foreground: 45 6% 64%;
     --border: 90 3% 25%;
     --accent: 90 3% 17%;
+    --accent-foreground: 45 16% 91%;
+    --popover: 90 4% 12%;
+    --popover-foreground: 45 16% 91%;
     --primary: 45 16% 91%;
+    --primary-foreground: 90 4% 10%;
+    --secondary: 90 3% 17%;
+    --secondary-foreground: 45 16% 91%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --input: 90 3% 25%;
+    --ring: 45 16% 91%;
     --signal: #e88b69;
   }
   html {
@@ -528,6 +502,7 @@
   letter-spacing: -0.5px;
 }
 .blog-list-item p {
+  overflow-wrap: anywhere;
   font-size: 14px;
   line-height: 1.8;
   color: hsl(var(--muted-foreground));
@@ -611,6 +586,121 @@
   margin: 35px 0;
   font-size: 14px;
 }
+.link-list {
+  margin-top: 30px;
+}
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.link-list li:last-child .link-row {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.link-row-title {
+  display: block;
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  transition: color 160ms;
+}
+.link-row-description {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: hsl(var(--muted-foreground));
+}
+.link-row svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+  transition:
+    transform 200ms,
+    color 200ms;
+}
+.link-row:hover .link-row-title {
+  color: var(--signal);
+}
+.link-row:hover svg {
+  transform: translate(2px, -2px);
+  color: var(--signal);
+}
+.resume-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 68px 0 0;
+}
+.resume-body {
+  font-size: 15px;
+}
+.resume-body h1 {
+  margin: 24px 0 20px;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+.resume-body h2 {
+  margin: 56px 0 20px;
+  padding-top: 25px;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.resume-body h3 {
+  margin-top: 36px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+.resume-body :is(p, ul) {
+  max-width: 750px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.8;
+}
+.resume-body a {
+  color: hsl(var(--foreground));
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 4px;
+}
+.resume-body a:hover {
+  text-decoration-color: var(--signal);
+}
+.policy {
+  margin-top: 30px;
+}
+.policy-section {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 12px 70px;
+  padding: 28px 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.policy-section h2 {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+.policy-section p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: hsl(var(--muted-foreground));
+}
+.policy-updated {
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 20px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -685,6 +775,9 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+  .policy-section {
+    grid-template-columns: 1fr;
   }
   .about-bio {
     grid-template-columns: 170px 1fr;
@@ -771,6 +864,9 @@
   .page-intro {
     padding-top: 48px;
   }
+  .resume-bar {
+    padding-top: 48px;
+  }
   .about-bio {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -787,7 +883,8 @@
 }
 @media print {
   .site-header,
-  .site-footer {
+  .site-footer,
+  .resume-bar {
     display: none;
   }
   .site-shell {
