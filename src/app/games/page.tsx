@@ -1,5 +1,5 @@
 import PageIntro from "@/components/page-intro";
-import { cn } from "@/lib/utils";
+import { cn, fadeIn } from "@/lib/utils";
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next/types";
@@ -34,26 +34,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  const fadeIn = "animate-in fade-in duration-1000 fill-mode-both";
-
   return (
     <main className="flex flex-col gap-10">
-      <PageIntro eyebrow="Games" title="Games I'm building">
-        <p>Some games I&apos;ve always wanted to build and can now do so because of AI.</p>
+      <PageIntro title="Games">
+        <p>Games I&apos;ve always wanted to build.</p>
       </PageIntro>
-      <section className={cn(fadeIn, "animation-delay-400")} aria-label="Games">
+      <section className={cn(fadeIn, "animation-delay-75")} aria-label="Games">
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <li className="min-w-0">
             <Link
               href="https://naturetd.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full items-start justify-between gap-3 rounded-2xl border bg-muted/20 p-5 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none hover:-translate-y-1 hover:border-foreground/20 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="group flex h-full items-start justify-between gap-3 rounded-2xl border bg-muted/20 p-5 transition-[translate,background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted/40 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <span className="text-lg font-medium leading-snug">Nature TD</span>
+              <span className="text-base font-semibold leading-snug">Nature TD</span>
               <ArrowUpRightIcon
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-muted-foreground transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground/60 transition-[translate,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
               />
             </Link>
           </li>

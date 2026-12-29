@@ -39,7 +39,7 @@ export default function PhotoStackCarousel() {
               key={photo.src}
               aria-hidden={position !== 0}
               className={cn(
-                "absolute inset-0 overflow-hidden rounded-[2rem] border-4 border-background bg-muted shadow-2xl transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none",
+                "absolute inset-0 overflow-hidden rounded-[2rem] border-4 border-background bg-muted shadow-lg transition-[translate,rotate,scale,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
                 position < positions.length ? positions[position] : "pointer-events-none scale-90 opacity-0",
               )}
             >
@@ -51,7 +51,6 @@ export default function PhotoStackCarousel() {
                 sizes="(min-width: 768px) 768px, 95vw"
                 className="object-cover"
               />
-              {position === 0 ? <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent" /> : null}
             </div>
           );
         })}
@@ -62,18 +61,18 @@ export default function PhotoStackCarousel() {
           type="button"
           onClick={() => move(-1)}
           aria-label="Previous photo"
-          className="grid size-11 place-items-center rounded-full border bg-background shadow-sm transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-muted motion-reduce:transform-none"
+          className="grid size-11 place-items-center rounded-full text-muted-foreground transition-[scale,color,background-color] duration-200 hover:bg-muted hover:text-foreground active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ChevronLeft aria-hidden="true" className="size-5" />
         </button>
-        <p className="min-w-16 text-center font-mono text-xs text-muted-foreground" aria-live="polite">
-          {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
+        <p className="min-w-16 text-center text-xs tabular-nums text-muted-foreground" aria-live="polite">
+          {activeIndex + 1} / {photos.length}
         </p>
         <button
           type="button"
           onClick={() => move(1)}
           aria-label="Next photo"
-          className="grid size-11 place-items-center rounded-full border bg-background shadow-sm transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-muted motion-reduce:transform-none"
+          className="grid size-11 place-items-center rounded-full text-muted-foreground transition-[scale,color,background-color] duration-200 hover:bg-muted hover:text-foreground active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ChevronRight aria-hidden="true" className="size-5" />
         </button>

@@ -11,8 +11,7 @@ const recoveryLinks = [
 export default function NotFound() {
   return (
     <main className="flex flex-col gap-6">
-      <section className={cn(fadeIn, "animation-delay-200 flex flex-col items-start gap-4 rounded-[2rem] border bg-muted/20 p-6 sm:p-8")}>
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">404</p>
+      <section className={cn(fadeIn, "flex flex-col items-start gap-4 pt-4 sm:pt-8")}>
         <h1 className="text-balance text-3xl font-semibold tracking-tight">Page not found.</h1>
         <p className="max-w-2xl text-pretty leading-7 text-muted-foreground">
           This URL does not point to a page on alexkates.dev. Use one of these links to find the information you need.

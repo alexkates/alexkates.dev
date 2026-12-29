@@ -54,14 +54,14 @@ const sections = [
 export default function Page() {
   return (
     <main className="flex flex-col gap-10 pb-8">
-      <PageIntro eyebrow="Privacy" title="Privacy policy">
+      <PageIntro title="Privacy policy">
         <p>What this site collects, what it doesn&apos;t, and how anything you send me is handled.</p>
       </PageIntro>
 
-      <section aria-label="Privacy policy details" className={cn(fadeIn, "animation-delay-400 flex flex-col gap-8")}>
+      <section aria-label="Privacy policy details" className={cn(fadeIn, "animation-delay-75 flex flex-col gap-8")}>
         {sections.map((section) => (
-          <div key={section.title} className="flex flex-col gap-3">
-            <h2 className="text-balance text-2xl font-semibold tracking-tight">{section.title}</h2>
+          <div key={section.title} className="flex flex-col gap-2">
+            <h2 className="text-balance text-lg font-semibold tracking-tight">{section.title}</h2>
             {section.body.map((paragraph) => (
               <p key={paragraph} className="max-w-2xl text-sm leading-6 text-muted-foreground">
                 {paragraph}

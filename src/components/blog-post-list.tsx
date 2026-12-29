@@ -1,6 +1,7 @@
 import { BlogPost } from "@/types/blog";
 import { SortTypes } from "@/types/sort-types";
 import BlogPostListItem from "./blog-post-list-item";
+import Glide from "./glide";
 
 type Props = {
   posts: BlogPost[];
@@ -27,15 +28,17 @@ function BlogPostList({ posts, query = "", sort = "", tags = "" }: Props) {
   });
 
   if (visiblePosts.length === 0) {
-    return <p className="rounded-2xl border bg-muted/20 p-6 text-sm text-muted-foreground">No posts match those filters.</p>;
+    return <p className="text-sm text-muted-foreground">No posts match those filters.</p>;
   }
 
   return (
-    <ul className="flex flex-col gap-3">
-      {visiblePosts.map((post) => (
-        <BlogPostListItem key={post.slug} post={post} />
-      ))}
-    </ul>
+    <Glide className="-mx-3 [--glide-radius:0.75rem]">
+      <ul className="flex flex-col">
+        {visiblePosts.map((post) => (
+          <BlogPostListItem key={post.slug} post={post} />
+        ))}
+      </ul>
+    </Glide>
   );
 }
 
